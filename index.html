@@ -1,0 +1,1725 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Luis Campos Juanita Cantor Isabelina Herrera Yuly Ortiz">
+
+<title>REGRESIÓN LINEAL SIMPLE</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="index_files/libs/clipboard/clipboard.min.js"></script>
+<script src="index_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="index_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="index_files/libs/quarto-html/popper.min.js"></script>
+<script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="index_files/libs/quarto-html/anchor.min.js"></script>
+<link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-da6801bb47887cffec19aab6b5fb5c7d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="index_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="index_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="index_files/libs/bootstrap/bootstrap-4b064ad5cf698f245b930d8c9ed74028.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<style>html{ scroll-behavior: smooth; }</style>
+<style>
+
+      .quarto-title-block .quarto-title-banner {
+        background: #98b6ed;
+      }
+</style>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="estilos.css">
+</head>
+
+<body class="quarto-light">
+
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-page-left">
+      <h1 class="title">REGRESIÓN LINEAL SIMPLE</h1>
+            <p class="subtitle lead">TALLER 1</p>
+                      </div>
+  </div>
+    
+  <div class="quarto-title-meta-author column-page-left">
+    <div class="quarto-title-meta-heading">Autor/a</div>
+    <div class="quarto-title-meta-heading">Afiliación</div>
+    
+      <div class="quarto-title-meta-contents">
+      <p class="author">Luis Campos<br>Juanita Cantor<br>Isabelina Herrera<br>Yuly Ortiz </p>
+    </div>
+    <div class="quarto-title-meta-contents">
+          <p class="affiliation">
+              <a href="https://www.esap.edu.co/">
+              Escuela Superior de Administravion Pública - ESAP
+              </a>
+            </p>
+        </div>
+    </div>
+
+  <div class="quarto-title-meta column-page-left">
+
+        
+      <div>
+      <div class="quarto-title-meta-heading">Fecha de publicación</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">4 de diciembre de 2026</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="page-columns page-rows-contents page-layout-full">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Tabla de contenidos</h2>
+   
+  <ul>
+  <li><a href="#cargar-paquetes" id="toc-cargar-paquetes" class="nav-link active" data-scroll-target="#cargar-paquetes"><span class="header-section-number">1</span> Cargar paquetes</a></li>
+  <li><a href="#introducción" id="toc-introducción" class="nav-link" data-scroll-target="#introducción"><span class="header-section-number">2</span> Introducción</a></li>
+  <li><a href="#conceptos-fundamentales" id="toc-conceptos-fundamentales" class="nav-link" data-scroll-target="#conceptos-fundamentales"><span class="header-section-number">3</span> Conceptos fundamentales</a>
+  <ul class="collapse">
+  <li><a href="#qué-es-la-regresión-lineal-múltiple" id="toc-qué-es-la-regresión-lineal-múltiple" class="nav-link" data-scroll-target="#qué-es-la-regresión-lineal-múltiple"><span class="header-section-number">3.1</span> ¿Qué es la regresión lineal múltiple?</a></li>
+  <li><a href="#ecuación-del-modelo" id="toc-ecuación-del-modelo" class="nav-link" data-scroll-target="#ecuación-del-modelo"><span class="header-section-number">3.2</span> Ecuación del modelo</a></li>
+  <li><a href="#interpretación-de-los-coeficientes" id="toc-interpretación-de-los-coeficientes" class="nav-link" data-scroll-target="#interpretación-de-los-coeficientes"><span class="header-section-number">3.3</span> Interpretación de los coeficientes</a></li>
+  <li><a href="#estimación-por-mínimos-cuadrados-ordinarios" id="toc-estimación-por-mínimos-cuadrados-ordinarios" class="nav-link" data-scroll-target="#estimación-por-mínimos-cuadrados-ordinarios"><span class="header-section-number">3.4</span> Estimación por mínimos cuadrados ordinarios</a></li>
+  <li><a href="#cómo-se-evalúa-el-modelo" id="toc-cómo-se-evalúa-el-modelo" class="nav-link" data-scroll-target="#cómo-se-evalúa-el-modelo"><span class="header-section-number">3.5</span> ¿Cómo se evalúa el modelo?</a></li>
+  </ul></li>
+  <li><a href="#supuestos-y-diagnóstico-del-modelo" id="toc-supuestos-y-diagnóstico-del-modelo" class="nav-link" data-scroll-target="#supuestos-y-diagnóstico-del-modelo"><span class="header-section-number">4</span> Supuestos y diagnóstico del modelo</a>
+  <ul class="collapse">
+  <li><a href="#linealidad-y-especificación-adecuada" id="toc-linealidad-y-especificación-adecuada" class="nav-link" data-scroll-target="#linealidad-y-especificación-adecuada"><span class="header-section-number">4.1</span> Linealidad y especificación adecuada</a></li>
+  <li><a href="#independencia-de-los-errores" id="toc-independencia-de-los-errores" class="nav-link" data-scroll-target="#independencia-de-los-errores"><span class="header-section-number">4.2</span> Independencia de los errores</a></li>
+  <li><a href="#homoscedasticidad" id="toc-homoscedasticidad" class="nav-link" data-scroll-target="#homoscedasticidad"><span class="header-section-number">4.3</span> Homoscedasticidad</a></li>
+  <li><a href="#normalidad-de-los-errores" id="toc-normalidad-de-los-errores" class="nav-link" data-scroll-target="#normalidad-de-los-errores"><span class="header-section-number">4.4</span> Normalidad de los errores</a></li>
+  <li><a href="#ausencia-de-multicolinealidad-severa" id="toc-ausencia-de-multicolinealidad-severa" class="nav-link" data-scroll-target="#ausencia-de-multicolinealidad-severa"><span class="header-section-number">4.5</span> Ausencia de multicolinealidad severa</a></li>
+  <li><a href="#valores-atípicos-y-observaciones-influyentes" id="toc-valores-atípicos-y-observaciones-influyentes" class="nav-link" data-scroll-target="#valores-atípicos-y-observaciones-influyentes"><span class="header-section-number">4.6</span> Valores atípicos y observaciones influyentes</a></li>
+  <li><a href="#resumen-de-los-diagnósticos" id="toc-resumen-de-los-diagnósticos" class="nav-link" data-scroll-target="#resumen-de-los-diagnósticos"><span class="header-section-number">4.7</span> Resumen de los diagnósticos</a></li>
+  </ul></li>
+  <li><a href="#ejercicio-propuesto-gestión-de-servicios-en-una-alcaldía" id="toc-ejercicio-propuesto-gestión-de-servicios-en-una-alcaldía" class="nav-link" data-scroll-target="#ejercicio-propuesto-gestión-de-servicios-en-una-alcaldía"><span class="header-section-number">5</span> Ejercicio propuesto: gestión de servicios en una alcaldía</a>
+  <ul class="collapse">
+  <li><a href="#situación-problema" id="toc-situación-problema" class="nav-link" data-scroll-target="#situación-problema"><span class="header-section-number">5.1</span> Situación problema</a></li>
+  <li><a href="#identificación-de-las-variables" id="toc-identificación-de-las-variables" class="nav-link" data-scroll-target="#identificación-de-las-variables"><span class="header-section-number">5.2</span> Identificación de las variables</a></li>
+  <li><a href="#pregunta-de-investigación" id="toc-pregunta-de-investigación" class="nav-link" data-scroll-target="#pregunta-de-investigación"><span class="header-section-number">5.3</span> Pregunta de investigación</a></li>
+  <li><a href="#creación-de-la-base-de-datos" id="toc-creación-de-la-base-de-datos" class="nav-link" data-scroll-target="#creación-de-la-base-de-datos"><span class="header-section-number">5.4</span> Creación de la base de datos</a></li>
+  <li><a href="#exploración-de-los-datos" id="toc-exploración-de-los-datos" class="nav-link" data-scroll-target="#exploración-de-los-datos"><span class="header-section-number">5.5</span> Exploración de los datos</a></li>
+  <li><a href="#formulación-matemática-del-modelo" id="toc-formulación-matemática-del-modelo" class="nav-link" data-scroll-target="#formulación-matemática-del-modelo"><span class="header-section-number">5.6</span> Formulación matemática del modelo</a></li>
+  <li><a href="#estimación-del-modelo" id="toc-estimación-del-modelo" class="nav-link" data-scroll-target="#estimación-del-modelo"><span class="header-section-number">5.7</span> Estimación del modelo</a></li>
+  <li><a href="#interpretación-de-los-coeficientes-1" id="toc-interpretación-de-los-coeficientes-1" class="nav-link" data-scroll-target="#interpretación-de-los-coeficientes-1"><span class="header-section-number">5.8</span> Interpretación de los coeficientes</a></li>
+  <li><a href="#medidas-de-ajuste-y-significancia-global" id="toc-medidas-de-ajuste-y-significancia-global" class="nav-link" data-scroll-target="#medidas-de-ajuste-y-significancia-global"><span class="header-section-number">5.9</span> Medidas de ajuste y significancia global</a></li>
+  <li><a href="#significancia-individual-e-intervalos-de-confianza" id="toc-significancia-individual-e-intervalos-de-confianza" class="nav-link" data-scroll-target="#significancia-individual-e-intervalos-de-confianza"><span class="header-section-number">5.10</span> Significancia individual e intervalos de confianza</a></li>
+  <li><a href="#predicción-del-puntaje-de-satisfacción" id="toc-predicción-del-puntaje-de-satisfacción" class="nav-link" data-scroll-target="#predicción-del-puntaje-de-satisfacción"><span class="header-section-number">5.11</span> Predicción del puntaje de satisfacción</a></li>
+  </ul></li>
+  <li><a href="#validación-de-los-supuestos-en-r" id="toc-validación-de-los-supuestos-en-r" class="nav-link" data-scroll-target="#validación-de-los-supuestos-en-r"><span class="header-section-number">6</span> Validación de los supuestos en R</a>
+  <ul class="collapse">
+  <li><a href="#diagnóstico-gráfico-general" id="toc-diagnóstico-gráfico-general" class="nav-link" data-scroll-target="#diagnóstico-gráfico-general"><span class="header-section-number">6.1</span> Diagnóstico gráfico general</a></li>
+  <li><a href="#linealidad-y-homoscedasticidad-residuos-frente-a-ajustados" id="toc-linealidad-y-homoscedasticidad-residuos-frente-a-ajustados" class="nav-link" data-scroll-target="#linealidad-y-homoscedasticidad-residuos-frente-a-ajustados"><span class="header-section-number">6.2</span> Linealidad y homoscedasticidad: residuos frente a ajustados</a></li>
+  <li><a href="#normalidad-gráfico-q-q-e-histograma" id="toc-normalidad-gráfico-q-q-e-histograma" class="nav-link" data-scroll-target="#normalidad-gráfico-q-q-e-histograma"><span class="header-section-number">6.3</span> Normalidad: gráfico Q-Q e histograma</a>
+  <ul class="collapse">
+  <li><a href="#prueba-de-shapiro-wilk" id="toc-prueba-de-shapiro-wilk" class="nav-link" data-scroll-target="#prueba-de-shapiro-wilk"><span class="header-section-number">6.3.1</span> Prueba de Shapiro-Wilk</a></li>
+  </ul></li>
+  <li><a href="#homoscedasticidad-prueba-de-breusch-pagan" id="toc-homoscedasticidad-prueba-de-breusch-pagan" class="nav-link" data-scroll-target="#homoscedasticidad-prueba-de-breusch-pagan"><span class="header-section-number">6.4</span> Homoscedasticidad: prueba de Breusch-Pagan</a>
+  <ul class="collapse">
+  <li><a href="#errores-estándar-robustos-tipo-hc3" id="toc-errores-estándar-robustos-tipo-hc3" class="nav-link" data-scroll-target="#errores-estándar-robustos-tipo-hc3"><span class="header-section-number">6.4.1</span> Errores estándar robustos tipo HC3</a></li>
+  </ul></li>
+  <li><a href="#independencia-prueba-de-durbin-watson" id="toc-independencia-prueba-de-durbin-watson" class="nav-link" data-scroll-target="#independencia-prueba-de-durbin-watson"><span class="header-section-number">6.5</span> Independencia: prueba de Durbin-Watson</a></li>
+  <li><a href="#multicolinealidad-factor-vif" id="toc-multicolinealidad-factor-vif" class="nav-link" data-scroll-target="#multicolinealidad-factor-vif"><span class="header-section-number">6.6</span> Multicolinealidad: factor VIF</a>
+  <ul class="collapse">
+  <li><a href="#matriz-de-correlaciones-entre-predictores" id="toc-matriz-de-correlaciones-entre-predictores" class="nav-link" data-scroll-target="#matriz-de-correlaciones-entre-predictores"><span class="header-section-number">6.6.1</span> Matriz de correlaciones entre predictores</a></li>
+  </ul></li>
+  <li><a href="#observaciones-influyentes-distancia-de-cook" id="toc-observaciones-influyentes-distancia-de-cook" class="nav-link" data-scroll-target="#observaciones-influyentes-distancia-de-cook"><span class="header-section-number">6.7</span> Observaciones influyentes: distancia de Cook</a></li>
+  <li><a href="#tabla-resumen-de-pruebas" id="toc-tabla-resumen-de-pruebas" class="nav-link" data-scroll-target="#tabla-resumen-de-pruebas"><span class="header-section-number">6.8</span> Tabla resumen de pruebas</a></li>
+  </ul></li>
+  <li><a href="#preguntas-para-la-reflexión" id="toc-preguntas-para-la-reflexión" class="nav-link" data-scroll-target="#preguntas-para-la-reflexión"><span class="header-section-number">7</span> Preguntas para la reflexión</a>
+  <ul class="collapse">
+  <li><a href="#por-qué-el-coeficiente-de-espera-podría-ser-negativo" id="toc-por-qué-el-coeficiente-de-espera-podría-ser-negativo" class="nav-link" data-scroll-target="#por-qué-el-coeficiente-de-espera-podría-ser-negativo"><span class="header-section-number">7.1</span> ¿Por qué el coeficiente de espera podría ser negativo?</a></li>
+  <li><a href="#qué-significa-comparar-el-efecto-de-una-variable-manteniendo-constantes-las-demás" id="toc-qué-significa-comparar-el-efecto-de-una-variable-manteniendo-constantes-las-demás" class="nav-link" data-scroll-target="#qué-significa-comparar-el-efecto-de-una-variable-manteniendo-constantes-las-demás"><span class="header-section-number">7.2</span> ¿Qué significa comparar el efecto de una variable manteniendo constantes las demás?</a></li>
+  <li><a href="#qué-consecuencias-tendría-utilizar-el-modelo-si-existe-heteroscedasticidad" id="toc-qué-consecuencias-tendría-utilizar-el-modelo-si-existe-heteroscedasticidad" class="nav-link" data-scroll-target="#qué-consecuencias-tendría-utilizar-el-modelo-si-existe-heteroscedasticidad"><span class="header-section-number">7.3</span> ¿Qué consecuencias tendría utilizar el modelo si existe heteroscedasticidad?</a></li>
+  <li><a href="#por-qué-no-es-correcto-afirmar-que-la-capacitación-causa-mayor-satisfacción-únicamente-porque-su-coeficiente-resulte-significativo" id="toc-por-qué-no-es-correcto-afirmar-que-la-capacitación-causa-mayor-satisfacción-únicamente-porque-su-coeficiente-resulte-significativo" class="nav-link" data-scroll-target="#por-qué-no-es-correcto-afirmar-que-la-capacitación-causa-mayor-satisfacción-únicamente-porque-su-coeficiente-resulte-significativo"><span class="header-section-number">7.4</span> ¿Por qué no es correcto afirmar que la capacitación causa mayor satisfacción únicamente porque su coeficiente resulte significativo?</a></li>
+  <li><a href="#qué-información-adicional-necesitaría-la-alcaldía-para-fortalecer-el-análisis" id="toc-qué-información-adicional-necesitaría-la-alcaldía-para-fortalecer-el-análisis" class="nav-link" data-scroll-target="#qué-información-adicional-necesitaría-la-alcaldía-para-fortalecer-el-análisis"><span class="header-section-number">7.5</span> ¿Qué información adicional necesitaría la alcaldía para fortalecer el análisis?</a></li>
+  </ul></li>
+  <li><a href="#conclusiones" id="toc-conclusiones" class="nav-link" data-scroll-target="#conclusiones"><span class="header-section-number">8</span> Conclusiones</a></li>
+  </ul>
+</nav>
+</div>
+<main class="content quarto-banner-title-block column-page-left" id="quarto-document-content">
+
+
+
+
+
+<div style="position:absolute; top:10px; right:10px;">
+<img src="Logo_Esap.png" width="170">
+</div>
+<style>
+body{
+  background-color:#FFFFFF;
+  font-size:130%;
+  text-align:justify;
+}
+</style>
+<section id="cargar-paquetes" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Cargar paquetes</h1>
+<p>Se utilizan las librerías propuestas en el material del docente para simular la base de datos, estimar el modelo, presentar los resultados y realizar las pruebas de diagnóstico. El código instala únicamente los paquetes que no estén disponibles en el equipo.</p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>ipak <span class="ot">&lt;-</span> <span class="cf">function</span>(pkg) {</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">options</span>(<span class="at">repos =</span> <span class="fu">c</span>(<span class="at">CRAN =</span> <span class="st">"https://cloud.r-project.org"</span>))</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  new.pkg <span class="ot">&lt;-</span> pkg[<span class="sc">!</span>(pkg <span class="sc">%in%</span> <span class="fu">rownames</span>(<span class="fu">installed.packages</span>()))]</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">length</span>(new.pkg)) <span class="fu">install.packages</span>(new.pkg, <span class="at">dependencies =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">invisible</span>(<span class="fu">lapply</span>(pkg, <span class="cf">function</span>(p)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">suppressPackageStartupMessages</span>(<span class="fu">library</span>(p, <span class="at">character.only =</span> <span class="cn">TRUE</span>))))</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>packages <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"tidyverse"</span>, <span class="st">"car"</span>, <span class="st">"lmtest"</span>, <span class="st">"broom"</span>, <span class="st">"sandwich"</span>, <span class="st">"readxl"</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">ipak</span>(packages)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+<section id="introducción" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Introducción</h1>
+<p>La regresión lineal múltiple permite estudiar la relación entre una variable de respuesta cuantitativa y dos o más variables explicativas. En la administración pública, esta herramienta facilita la identificación de factores asociados con el desempeño institucional y aporta elementos cuantitativos para orientar decisiones de gestión.</p>
+<p>En este taller se desarrolla el ejercicio propuesto por Salgado Horta (2026), correspondiente a la satisfacción ciudadana con los servicios de una alcaldía. A partir de 80 jornadas simuladas de atención se estima un modelo, se interpretan sus coeficientes y se evalúan los principales supuestos estadísticos. Los datos son pedagógicos y no corresponden a registros reales de una entidad pública.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Resultados de aprendizaje
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Explicar la estructura y el propósito de la regresión lineal múltiple.</li>
+<li>Estimar un modelo en R e interpretar sus coeficientes, significancia y medidas de ajuste.</li>
+<li>Examinar los supuestos mediante gráficos y pruebas estadísticas.</li>
+<li>Identificar multicolinealidad y observaciones potencialmente influyentes.</li>
+<li>Comunicar resultados estadísticos distinguiendo asociación de causalidad.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="conceptos-fundamentales" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Conceptos fundamentales</h1>
+<section id="qué-es-la-regresión-lineal-múltiple" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="qué-es-la-regresión-lineal-múltiple"><span class="header-section-number">3.1</span> ¿Qué es la regresión lineal múltiple?</h2>
+<p>Es una técnica estadística que modela el valor esperado de una variable cuantitativa <span class="math inline">Y</span> en función de <span class="math inline">k</span> variables explicativas <span class="math inline">X_1, X_2, \ldots, X_k</span>. A diferencia de la regresión lineal simple, que incorpora un único predictor, la regresión múltiple permite estudiar la asociación de cada predictor con la respuesta manteniendo constantes los demás.</p>
+</section>
+<section id="ecuación-del-modelo" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="ecuación-del-modelo"><span class="header-section-number">3.2</span> Ecuación del modelo</h2>
+<p>El modelo poblacional se expresa como:</p>
+<p><span class="math display">
+Y_i = \beta_0 + \beta_1X_{1i} + \beta_2X_{2i} + \cdots + \beta_kX_{ki} + \varepsilon_i
+</span></p>
+<p>Donde:</p>
+<ul>
+<li><span class="math inline">Y_i</span>: valor de la respuesta para la observación <span class="math inline">i</span>.</li>
+<li><span class="math inline">\beta_0</span>: intercepto o respuesta esperada cuando todos los predictores son cero.</li>
+<li><span class="math inline">\beta_j</span>: cambio esperado de la respuesta por una unidad adicional del predictor <span class="math inline">j</span>, manteniendo constantes los demás.</li>
+<li><span class="math inline">X_{ji}</span>: valor del predictor <span class="math inline">j</span> en la observación <span class="math inline">i</span>.</li>
+<li><span class="math inline">\varepsilon_i</span>: término de error aleatorio.</li>
+</ul>
+<p>Una vez estimado el modelo, la respuesta ajustada es:</p>
+<p><span class="math display">
+\widehat{Y}_i = b_0 + b_1X_{1i} + b_2X_{2i} + \cdots + b_kX_{ki}
+</span></p>
+<p>El residuo es la diferencia entre el valor observado y el valor ajustado:</p>
+<p><span class="math display">
+e_i = Y_i - \widehat{Y}_i
+</span></p>
+<p>Los residuos permiten examinar la adecuación del modelo a los datos disponibles.</p>
+</section>
+<section id="interpretación-de-los-coeficientes" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="interpretación-de-los-coeficientes"><span class="header-section-number">3.3</span> Interpretación de los coeficientes</h2>
+<p>Cada pendiente representa la variación esperada de la respuesta por una unidad adicional del predictor correspondiente, manteniendo constantes los otros predictores. Un coeficiente positivo expresa una asociación directa; uno negativo, una asociación inversa. El intercepto se interpreta con cautela cuando el escenario de predictores iguales a cero no pertenece al rango observado. La interpretación numérica de los coeficientes se desarrolla con los resultados del ejercicio, no con los del ejemplo ilustrativo del docente.</p>
+</section>
+<section id="estimación-por-mínimos-cuadrados-ordinarios" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="estimación-por-mínimos-cuadrados-ordinarios"><span class="header-section-number">3.4</span> Estimación por mínimos cuadrados ordinarios</h2>
+<p>El método de mínimos cuadrados ordinarios (MCO) busca los coeficientes que minimizan la suma de los cuadrados de los residuos:</p>
+<p><span class="math display">
+SCE = \sum_{i=1}^{n}(Y_i-\widehat{Y}_i)^2
+</span></p>
+<p>En notación matricial:</p>
+<p><span class="math display">
+\widehat{\boldsymbol{\beta}}=(X^{\mathsf T}X)^{-1}X^{\mathsf T}Y
+</span></p>
+<p>Esta expresión requiere que <span class="math inline">X^{\mathsf T}X</span> sea invertible. La presencia de multicolinealidad perfecta impide una solución única mediante esta fórmula.</p>
+</section>
+<section id="cómo-se-evalúa-el-modelo" class="level2" data-number="3.5">
+<h2 data-number="3.5" class="anchored" data-anchor-id="cómo-se-evalúa-el-modelo"><span class="header-section-number">3.5</span> ¿Cómo se evalúa el modelo?</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Indicador</th>
+<th>Interpretación</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">R^2</span></td>
+<td>Proporción de variabilidad de la respuesta explicada por el modelo en la muestra.</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">R^2</span> ajustado</td>
+<td>Medida que considera el número de predictores y el tamaño muestral.</td>
+</tr>
+<tr class="odd">
+<td>Prueba F global</td>
+<td>Contrasta si todas las pendientes son simultáneamente cero.</td>
+</tr>
+<tr class="even">
+<td>Pruebas t individuales</td>
+<td>Evalúan si cada pendiente es diferente de cero, condicionada a los otros predictores.</td>
+</tr>
+<tr class="odd">
+<td>Error estándar residual</td>
+<td>Resume la dispersión residual en las unidades de la respuesta.</td>
+</tr>
+</tbody>
+</table>
+<p>Un ajuste elevado no garantiza validez predictiva fuera de la muestra ni demuestra relaciones causales.</p>
+</section>
+</section>
+<section id="supuestos-y-diagnóstico-del-modelo" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Supuestos y diagnóstico del modelo</h1>
+<p>Los supuestos se examinan combinando evidencia gráfica, pruebas estadísticas y conocimiento del contexto. Para las pruebas de este taller se emplea un nivel de significancia <span class="math inline">\alpha=0.05</span>.</p>
+<section id="linealidad-y-especificación-adecuada" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="linealidad-y-especificación-adecuada"><span class="header-section-number">4.1</span> Linealidad y especificación adecuada</h2>
+<p>La media condicional de la respuesta debe estar adecuadamente representada por la combinación lineal de los parámetros. Una curvatura sistemática en el gráfico de residuos contra ajustados puede indicar una especificación incompleta o una relación no lineal.</p>
+</section>
+<section id="independencia-de-los-errores" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="independencia-de-los-errores"><span class="header-section-number">4.2</span> Independencia de los errores</h2>
+<p>Las observaciones no deben presentar una dependencia residual relevante. Si existe un orden temporal justificable, puede estudiarse la autocorrelación de primer orden con Durbin-Watson, además de examinar el diseño de recolección.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Advertencia
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Durbin-Watson no certifica independencia y su interpretación requiere un orden secuencial con significado. El número de fila de una base simulada no constituye, por sí solo, una fecha ni una secuencia temporal real.</p>
+</div>
+</div>
+</section>
+<section id="homoscedasticidad" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="homoscedasticidad"><span class="header-section-number">4.3</span> Homoscedasticidad</h2>
+<p>La varianza condicional de los errores se supone constante:</p>
+<p><span class="math display">
+\operatorname{Var}(\varepsilon_i\mid X)=\sigma^2
+</span></p>
+<p>La prueba de Breusch-Pagan contrasta <span class="math inline">H_0</span>: varianza constante, frente a <span class="math inline">H_1</span>: varianza no constante. Un valor <span class="math inline">p&lt;0.05</span> aporta evidencia contra la homoscedasticidad.</p>
+</section>
+<section id="normalidad-de-los-errores" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="normalidad-de-los-errores"><span class="header-section-number">4.4</span> Normalidad de los errores</h2>
+<p>Para la inferencia clásica exacta en muestras pequeñas se suele suponer:</p>
+<p><span class="math display">
+\varepsilon_i\mid X\sim N(0,\sigma^2)
+</span></p>
+<p>La normalidad se examina mediante los residuos, utilizando el gráfico Q-Q, el histograma y Shapiro-Wilk. Esta prueba contrasta la compatibilidad con la normalidad; no rechazar su hipótesis nula no equivale a demostrar normalidad.</p>
+</section>
+<section id="ausencia-de-multicolinealidad-severa" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="ausencia-de-multicolinealidad-severa"><span class="header-section-number">4.5</span> Ausencia de multicolinealidad severa</h2>
+<p>Los predictores no deben mantener relaciones lineales exactas. La colinealidad elevada puede aumentar la incertidumbre de las pendientes. Se examinan las correlaciones y el factor de inflación de la varianza (VIF). Valores superiores a 5 merecen revisión y superiores a 10 pueden advertir un problema severo, aunque son referencias orientativas.</p>
+</section>
+<section id="valores-atípicos-y-observaciones-influyentes" class="level2" data-number="4.6">
+<h2 data-number="4.6" class="anchored" data-anchor-id="valores-atípicos-y-observaciones-influyentes"><span class="header-section-number">4.6</span> Valores atípicos y observaciones influyentes</h2>
+<p>Los residuos estudentizados permiten identificar respuestas inusuales; el apalancamiento mide cuán extrema es una combinación de predictores y la distancia de Cook resume la influencia de cada caso sobre el ajuste. Se utiliza <span class="math inline">4/n</span> como referencia exploratoria, no como regla automática de eliminación.</p>
+</section>
+<section id="resumen-de-los-diagnósticos" class="level2" data-number="4.7">
+<h2 data-number="4.7" class="anchored" data-anchor-id="resumen-de-los-diagnósticos"><span class="header-section-number">4.7</span> Resumen de los diagnósticos</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Aspecto</th>
+<th>Herramienta</th>
+<th>Señal de alerta</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Linealidad</td>
+<td>Residuos frente a ajustados</td>
+<td>Curvatura sistemática</td>
+</tr>
+<tr class="even">
+<td>Independencia</td>
+<td>Diseño y Durbin-Watson, si procede</td>
+<td>Dependencia secuencial</td>
+</tr>
+<tr class="odd">
+<td>Homoscedasticidad</td>
+<td>Residuos y Breusch-Pagan</td>
+<td>Embudo o evidencia de varianza no constante</td>
+</tr>
+<tr class="even">
+<td>Normalidad</td>
+<td>Q-Q, histograma y Shapiro-Wilk</td>
+<td>Desviaciones importantes de la normalidad</td>
+</tr>
+<tr class="odd">
+<td>Multicolinealidad</td>
+<td>VIF y correlaciones</td>
+<td>Predictores redundantes o VIF elevados</td>
+</tr>
+<tr class="even">
+<td>Influencia</td>
+<td>Residuos, apalancamiento y Cook</td>
+<td>Observaciones con influencia destacada</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="ejercicio-propuesto-gestión-de-servicios-en-una-alcaldía" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Ejercicio propuesto: gestión de servicios en una alcaldía</h1>
+<section id="situación-problema" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="situación-problema"><span class="header-section-number">5.1</span> Situación problema</h2>
+<p>Una alcaldía desea analizar los factores relacionados con la satisfacción de los ciudadanos respecto a la atención recibida. Se dispone de información simulada de 80 jornadas de atención. La satisfacción se define como un puntaje promedio en una escala de 0 a 100. Se consideran el tiempo promedio de espera, el número de funcionarios disponibles, las horas de capacitación del equipo y el porcentaje de trámites digitalizados como predictores.</p>
+</section>
+<section id="identificación-de-las-variables" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="identificación-de-las-variables"><span class="header-section-number">5.2</span> Identificación de las variables</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Símbolo</th>
+<th>Variable en R</th>
+<th>Descripción</th>
+<th>Unidad de medida</th>
+<th>Tipo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">Y</span></td>
+<td><code>satisfaccion</code></td>
+<td>Puntaje promedio de satisfacción ciudadana</td>
+<td>Puntos (escala teórica 0–100)</td>
+<td>Dependiente</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">X_1</span></td>
+<td><code>espera</code></td>
+<td>Tiempo promedio de espera</td>
+<td>Minutos</td>
+<td>Independiente</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">X_2</span></td>
+<td><code>funcionarios</code></td>
+<td>Funcionarios disponibles</td>
+<td>Personas</td>
+<td>Independiente</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">X_3</span></td>
+<td><code>capacitacion</code></td>
+<td>Horas de capacitación del equipo</td>
+<td>Horas</td>
+<td>Independiente</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">X_4</span></td>
+<td><code>digitalizacion</code></td>
+<td>Proporción de trámites digitalizados</td>
+<td>Porcentaje (0–100)</td>
+<td>Independiente</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Justificación de los predictores.</strong> El tiempo de espera refleja la oportunidad del servicio; la disponibilidad de funcionarios representa la capacidad de atención; la capacitación aproxima la preparación del personal y la digitalización refleja la incorporación de herramientas para facilitar los trámites. Estas variables tienen una relación plausible con la experiencia ciudadana, sin que ello implique causalidad demostrada.</p>
+</section>
+<section id="pregunta-de-investigación" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="pregunta-de-investigación"><span class="header-section-number">5.3</span> Pregunta de investigación</h2>
+<p>¿En qué medida el tiempo promedio de espera, el número de funcionarios disponibles, las horas de capacitación y el porcentaje de trámites digitalizados se relacionan con el puntaje promedio de satisfacción ciudadana durante las jornadas de atención de una alcaldía?</p>
+</section>
+<section id="creación-de-la-base-de-datos" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="creación-de-la-base-de-datos"><span class="header-section-number">5.4</span> Creación de la base de datos</h2>
+<p>Se conserva el código original del numeral 8.1 del material docente, incluyendo la semilla 91, las 80 observaciones y los parámetros de simulación. No se modifican los puntajes para alterar artificialmente los resultados.</p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">91</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>n_ejercicio <span class="ot">&lt;-</span> <span class="dv">80</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>Ejercicio <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">espera =</span> <span class="fu">runif</span>(n_ejercicio, <span class="dv">5</span>, <span class="dv">60</span>),</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">funcionarios =</span> <span class="fu">sample</span>(<span class="dv">3</span><span class="sc">:</span><span class="dv">12</span>, n_ejercicio, <span class="at">replace =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">capacitacion =</span> <span class="fu">runif</span>(n_ejercicio, <span class="dv">0</span>, <span class="dv">16</span>),</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">digitalizacion =</span> <span class="fu">runif</span>(n_ejercicio, <span class="dv">10</span>, <span class="dv">95</span>)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">satisfaccion =</span> <span class="dv">92</span> <span class="sc">-</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>      <span class="fl">0.48</span> <span class="sc">*</span> espera <span class="sc">+</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>      <span class="fl">1.15</span> <span class="sc">*</span> funcionarios <span class="sc">+</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>      <span class="fl">0.55</span> <span class="sc">*</span> capacitacion <span class="sc">+</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>      <span class="fl">0.10</span> <span class="sc">*</span> digitalizacion <span class="sc">+</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>      <span class="fu">rnorm</span>(n_ejercicio, <span class="dv">0</span>, <span class="dv">5</span>)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(Ejercicio)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 5
+  espera funcionarios capacitacion digitalizacion satisfaccion
+   &lt;dbl&gt;        &lt;int&gt;        &lt;dbl&gt;          &lt;dbl&gt;        &lt;dbl&gt;
+1   33.5            3        15.9            69.9         87.6
+2   28.0            9        14.0            68.9         92.0
+3   33.0           11         3.85           12.5         87.8
+4   41.1           10        11.7            55.9         92.2
+5   58.2           11         1.48           47.3         80.0
+6   28.1            4         8.13           64.1         95.6</code></pre>
+</div>
+</div>
+<p><strong>Interpretación.</strong> Las primeras seis filas ilustran la variación entre jornadas. Por ejemplo, la primera registra aproximadamente 33.5 minutos de espera, 3 funcionarios y 87.6 puntos de satisfacción. Cada fila corresponde a una jornada simulada; no a una persona ni a un registro administrativo real.</p>
+</section>
+<section id="exploración-de-los-datos" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="exploración-de-los-datos"><span class="header-section-number">5.5</span> Exploración de los datos</h2>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Estructura de la base</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(Ejercicio)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 80
+Columns: 5
+$ espera         &lt;dbl&gt; 33.477468, 28.001237, 32.972198, 41.098295, 58.206966, …
+$ funcionarios   &lt;int&gt; 3, 9, 11, 10, 11, 4, 9, 10, 5, 10, 5, 12, 12, 4, 11, 8,…
+$ capacitacion   &lt;dbl&gt; 15.8516725, 13.9815753, 3.8451513, 11.7030072, 1.484230…
+$ digitalizacion &lt;dbl&gt; 69.86310, 68.91263, 12.48484, 55.94594, 47.26520, 64.07…
+$ satisfaccion   &lt;dbl&gt; 87.60272, 91.97442, 87.83475, 92.24093, 80.04161, 95.64…</code></pre>
+</div>
+</div>
+<p><strong>Interpretación.</strong> La base contiene 80 observaciones y cinco variables numéricas. El número de funcionarios es una variable discreta; las demás se representan mediante valores numéricos continuos.</p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(Ejercicio)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>     espera        funcionarios     capacitacion     digitalizacion 
+ Min.   : 5.295   Min.   : 3.000   Min.   : 0.1792   Min.   :11.24  
+ 1st Qu.:17.449   1st Qu.: 5.000   1st Qu.: 4.3722   1st Qu.:28.40  
+ Median :29.924   Median : 8.000   Median : 8.0151   Median :50.71  
+ Mean   :30.567   Mean   : 7.763   Mean   : 7.8742   Mean   :52.41  
+ 3rd Qu.:41.124   3rd Qu.:10.000   3rd Qu.:11.6088   3rd Qu.:73.33  
+ Max.   :59.629   Max.   :12.000   Max.   :15.8990   Max.   :93.84  
+  satisfaccion   
+ Min.   : 74.99  
+ 1st Qu.: 86.83  
+ Median : 95.94  
+ Mean   : 95.48  
+ 3rd Qu.:103.73  
+ Max.   :115.50  </code></pre>
+</div>
+</div>
+<p><strong>Interpretación.</strong> El tiempo de espera promedio es de 30.57 minutos; la disponibilidad media es de 7.76 funcionarios, la capacitación promedio es de 7.87 horas y la digitalización media es de 52.41%. La satisfacción media es de 95.48 puntos, con valores entre 74.99 y 115.50.</p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>Ejercicio <span class="sc">%&gt;%</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">jornadas =</span> <span class="fu">n</span>(),</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">datos_faltantes =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(Ejercicio)),</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">satisfaccion_fuera_de_rango =</span> <span class="fu">sum</span>(satisfaccion <span class="sc">&lt;</span> <span class="dv">0</span> <span class="sc">|</span> satisfaccion <span class="sc">&gt;</span> <span class="dv">100</span>),</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">porcentaje_fuera_de_rango =</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(satisfaccion <span class="sc">&lt;</span> <span class="dv">0</span> <span class="sc">|</span> satisfaccion <span class="sc">&gt;</span> <span class="dv">100</span>)</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 4
+  jornadas datos_faltantes satisfaccion_fuera_de_rango porcentaje_fuera_de_rango
+     &lt;int&gt;           &lt;int&gt;                       &lt;int&gt;                     &lt;dbl&gt;
+1       80               0                          31                      38.8</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>Limitación de la simulación
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>El código suministrado por el docente genera 31 observaciones con satisfacción superior a 100 (38.75% de las jornadas). Aunque la escala declarada es de 0 a 100, el mecanismo lineal de simulación no restringe sus resultados a ese intervalo. Se conserva la base original para garantizar la reproducibilidad del taller. En una aplicación real sería necesario revisar la construcción del indicador y valorar un modelo adecuado a una respuesta acotada.</p>
+</div>
+</div>
+</section>
+<section id="formulación-matemática-del-modelo" class="level2" data-number="5.6">
+<h2 data-number="5.6" class="anchored" data-anchor-id="formulación-matemática-del-modelo"><span class="header-section-number">5.6</span> Formulación matemática del modelo</h2>
+<p><span class="math display">
+Y_i=\beta_0+\beta_1\,\text{espera}_i+\beta_2\,\text{funcionarios}_i+\beta_3\,\text{capacitacion}_i+\beta_4\,\text{digitalizacion}_i+\varepsilon_i
+</span></p>
+<p>Se espera una asociación negativa para el tiempo de espera y asociaciones positivas para los otros tres predictores. Estas expectativas se contrastan mediante la estimación del modelo.</p>
+</section>
+<section id="estimación-del-modelo" class="level2" data-number="5.7">
+<h2 data-number="5.7" class="anchored" data-anchor-id="estimación-del-modelo"><span class="header-section-number">5.7</span> Estimación del modelo</h2>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>modelo <span class="ot">&lt;-</span> <span class="fu">lm</span>(</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  satisfaccion <span class="sc">~</span> espera <span class="sc">+</span> funcionarios <span class="sc">+</span> capacitacion <span class="sc">+</span> digitalizacion,</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> Ejercicio</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(modelo)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = satisfaccion ~ espera + funcionarios + capacitacion + 
+    digitalizacion, data = Ejercicio)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-12.9813  -3.4130   0.7371   3.4336  13.1007 
+
+Coefficients:
+               Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)    93.75906    2.67335  35.072  &lt; 2e-16 ***
+espera         -0.52392    0.04016 -13.044  &lt; 2e-16 ***
+funcionarios    1.39794    0.20989   6.660    4e-09 ***
+capacitacion    0.51423    0.13142   3.913 0.000199 ***
+digitalizacion  0.05403    0.02365   2.285 0.025155 *  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 5.403 on 75 degrees of freedom
+Multiple R-squared:  0.7512,    Adjusted R-squared:  0.7379 
+F-statistic:  56.6 on 4 and 75 DF,  p-value: &lt; 2.2e-16</code></pre>
+</div>
+</div>
+<p><strong>Interpretación de la salida.</strong> El modelo estima un error estándar residual de 5.403 puntos y presenta 75 grados de libertad residuales. El ajuste explica aproximadamente tres cuartas partes de la variación muestral de la satisfacción. Los cuatro predictores presentan valores p inferiores a 0.05 en la inferencia clásica.</p>
+</section>
+<section id="interpretación-de-los-coeficientes-1" class="level2" data-number="5.8">
+<h2 data-number="5.8" class="anchored" data-anchor-id="interpretación-de-los-coeficientes-1"><span class="header-section-number">5.8</span> Interpretación de los coeficientes</h2>
+<p>La ecuación estimada, redondeada a cinco decimales, es:</p>
+<p><span class="math display">
+\begin{aligned}
+\widehat{Y}_i={}&amp;93.75906-0.52392\,\text{espera}_i\\
+&amp;+1.39794\,\text{funcionarios}_i\\
+&amp;+0.51423\,\text{capacitacion}_i\\
+&amp;+0.05403\,\text{digitalizacion}_i
+\end{aligned}
+</span></p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>broom<span class="sc">::</span><span class="fu">tidy</span>(modelo, <span class="at">conf.int =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 5 × 7
+  term           estimate std.error statistic  p.value conf.low conf.high
+  &lt;chr&gt;             &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
+1 (Intercept)     93.8       2.67       35.1  2.85e-48 88.4        99.1  
+2 espera          -0.524     0.0402    -13.0  5.63e-21 -0.604      -0.444
+3 funcionarios     1.40      0.210       6.66 4.00e- 9  0.980       1.82 
+4 capacitacion     0.514     0.131       3.91 1.99e- 4  0.252       0.776
+5 digitalizacion   0.0540    0.0236      2.28 2.52e- 2  0.00692     0.101</code></pre>
+</div>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 40%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Coeficiente</th>
+<th style="text-align: right;">Estimación</th>
+<th>Interpretación contextual</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Intercepto</td>
+<td style="text-align: right;">93.75906</td>
+<td>Satisfacción esperada con todos los predictores en cero. Es una referencia matemática, pues ese escenario está fuera del rango observado.</td>
+</tr>
+<tr class="even">
+<td>Espera</td>
+<td style="text-align: right;">-0.52392</td>
+<td>Cada minuto adicional de espera se asocia con una disminución esperada de 0.524 puntos de satisfacción.</td>
+</tr>
+<tr class="odd">
+<td>Funcionarios</td>
+<td style="text-align: right;">1.39794</td>
+<td>Cada funcionario adicional se asocia con un aumento esperado de 1.398 puntos.</td>
+</tr>
+<tr class="even">
+<td>Capacitación</td>
+<td style="text-align: right;">0.51423</td>
+<td>Cada hora adicional de capacitación se asocia con un aumento esperado de 0.514 puntos.</td>
+</tr>
+<tr class="odd">
+<td>Digitalización</td>
+<td style="text-align: right;">0.05403</td>
+<td>Cada punto porcentual adicional de digitalización se asocia con un aumento esperado de 0.054 puntos; diez puntos porcentuales equivalen a 0.540 puntos de satisfacción.</td>
+</tr>
+</tbody>
+</table>
+<p>En todas las pendientes se mantienen constantes los demás predictores. Los tamaños de las pendientes no deben compararse directamente como medidas de importancia relativa porque sus unidades son diferentes.</p>
+</section>
+<section id="medidas-de-ajuste-y-significancia-global" class="level2" data-number="5.9">
+<h2 data-number="5.9" class="anchored" data-anchor-id="medidas-de-ajuste-y-significancia-global"><span class="header-section-number">5.9</span> Medidas de ajuste y significancia global</h2>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>broom<span class="sc">::</span><span class="fu">glance</span>(modelo)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 12
+  r.squared adj.r.squared sigma statistic  p.value    df logLik   AIC   BIC
+      &lt;dbl&gt;         &lt;dbl&gt; &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
+1     0.751         0.738  5.40      56.6 6.47e-22     4  -246.  504.  518.
+# ℹ 3 more variables: deviance &lt;dbl&gt;, df.residual &lt;int&gt;, nobs &lt;int&gt;</code></pre>
+</div>
+</div>
+<ul>
+<li><strong>Coeficiente de determinación:</strong> <span class="math inline">R^2=0.7512</span>. El modelo explica el 75.12% de la variabilidad observada de la satisfacción. El 24.88% restante no queda explicado por los predictores incluidos.</li>
+<li><strong>Coeficiente ajustado:</strong> <span class="math inline">R^2_{aj}=0.7379</span>. Al considerar el número de predictores y observaciones, el ajuste es de aproximadamente 73.79%.</li>
+<li><strong>Prueba F global:</strong> <span class="math inline">H_0: \beta_1=\beta_2=\beta_3=\beta_4=0</span>; <span class="math inline">H_1</span>: al menos una pendiente es distinta de cero. Se obtiene <span class="math inline">F(4,75)\approx56.60</span>, con <span class="math inline">p&lt;0.001</span>. Se rechaza <span class="math inline">H_0</span>; el conjunto de predictores presenta evidencia de asociación con la satisfacción.</li>
+</ul>
+</section>
+<section id="significancia-individual-e-intervalos-de-confianza" class="level2" data-number="5.10">
+<h2 data-number="5.10" class="anchored" data-anchor-id="significancia-individual-e-intervalos-de-confianza"><span class="header-section-number">5.10</span> Significancia individual e intervalos de confianza</h2>
+<p>Para cada predictor se contrasta <span class="math inline">H_0:\beta_j=0</span> frente a <span class="math inline">H_1:\beta_j\neq0</span>, con un nivel de significancia del 5%.</p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>broom<span class="sc">::</span><span class="fu">tidy</span>(modelo, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(term <span class="sc">!=</span> <span class="st">"(Intercept)"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Decision =</span> <span class="fu">if_else</span>(p.value <span class="sc">&lt;</span> <span class="fl">0.05</span>,</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>                            <span class="st">"Rechazar H0"</span>, <span class="st">"No rechazar H0"</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 8
+  term         estimate std.error statistic  p.value conf.low conf.high Decision
+  &lt;chr&gt;           &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt; &lt;chr&gt;   
+1 espera        -0.524     0.0402    -13.0  5.63e-21 -0.604      -0.444 Rechaza…
+2 funcionarios   1.40      0.210       6.66 4.00e- 9  0.980       1.82  Rechaza…
+3 capacitacion   0.514     0.131       3.91 1.99e- 4  0.252       0.776 Rechaza…
+4 digitalizac…   0.0540    0.0236      2.28 2.52e- 2  0.00692     0.101 Rechaza…</code></pre>
+</div>
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">confint</span>(modelo, <span class="at">level =</span> <span class="fl">0.95</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>                     2.5 %     97.5 %
+(Intercept)    88.43347349 99.0846404
+espera         -0.60392845 -0.4439072
+funcionarios    0.97980897  1.8160672
+capacitacion    0.25241857  0.7760406
+digitalizacion  0.00692036  0.1011312</code></pre>
+</div>
+</div>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Predictor</th>
+<th style="text-align: right;">Valor p aproximado</th>
+<th>IC del 95%</th>
+<th>Decisión al 5%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Espera</td>
+<td style="text-align: right;">&lt; 0.001</td>
+<td>[-0.604; -0.444]</td>
+<td>Rechazar <span class="math inline">H_0</span></td>
+</tr>
+<tr class="even">
+<td>Funcionarios</td>
+<td style="text-align: right;">&lt; 0.001</td>
+<td>[0.980; 1.816]</td>
+<td>Rechazar <span class="math inline">H_0</span></td>
+</tr>
+<tr class="odd">
+<td>Capacitación</td>
+<td style="text-align: right;">0.000199</td>
+<td>[0.252; 0.776]</td>
+<td>Rechazar <span class="math inline">H_0</span></td>
+</tr>
+<tr class="even">
+<td>Digitalización</td>
+<td style="text-align: right;">0.025155</td>
+<td>[0.007; 0.101]</td>
+<td>Rechazar <span class="math inline">H_0</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Interpretación.</strong> Los cuatro intervalos de confianza excluyen cero y los cuatro predictores resultan estadísticamente significativos al 5%. La espera presenta una asociación inversa; los demás, una asociación directa. La digitalización presenta evidencia más cercana al umbral de significancia que los otros predictores.</p>
+</section>
+<section id="predicción-del-puntaje-de-satisfacción" class="level2" data-number="5.11">
+<h2 data-number="5.11" class="anchored" data-anchor-id="predicción-del-puntaje-de-satisfacción"><span class="header-section-number">5.11</span> Predicción del puntaje de satisfacción</h2>
+<p>Se plantea una jornada con 35 minutos de espera, 8 funcionarios, 8 horas de capacitación y 60% de trámites digitalizados. Los valores se eligieron dentro de los rangos de la simulación.</p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>nueva_jornada <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">espera =</span> <span class="dv">35</span>,</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">funcionarios =</span> <span class="dv">8</span>,</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">capacitacion =</span> <span class="dv">8</span>,</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">digitalizacion =</span> <span class="dv">60</span></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>(modelo, <span class="at">newdata =</span> nueva_jornada,</span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">interval =</span> <span class="st">"prediction"</span>, <span class="at">level =</span> <span class="fl">0.95</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>       fit      lwr      upr
+1 93.96082 83.12041 104.8012</code></pre>
+</div>
+</div>
+<p><strong>Interpretación.</strong> El puntaje estimado es de 93.96 y el intervalo de predicción del 95% para una jornada individual va de 83.12 a 104.80 puntos. El límite superior supera 100 debido al carácter no acotado del modelo lineal. La predicción tiene finalidad pedagógica y no debe emplearse como pronóstico operativo sin revisar la escala y validar el modelo con información real.</p>
+</section>
+</section>
+<section id="validación-de-los-supuestos-en-r" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Validación de los supuestos en R</h1>
+<section id="diagnóstico-gráfico-general" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="diagnóstico-gráfico-general"><span class="header-section-number">6.1</span> Diagnóstico gráfico general</h2>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>))</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(modelo)</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-diagnostico" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-diagnostico-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-diagnostico-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-diagnostico-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1: Diagnósticos gráficos estándar del modelo lineal.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Interpretación de los cuatro gráficos.</strong></p>
+<ul>
+<li><strong>Residuos frente a ajustados:</strong> la dispersión está centrada aproximadamente en cero, con una ligera curvatura que no sugiere por sí sola una falta de linealidad marcada.</li>
+<li><strong>Q-Q de residuos:</strong> los residuos se aproximan a la diagonal, sin una desviación extrema de la normalidad.</li>
+<li><strong>Escala-localización:</strong> la dispersión muestra variaciones moderadas a lo largo del rango ajustado; no se aprecia una estructura de embudo marcada que, por sí sola, justifique descartar el modelo.</li>
+<li><strong>Residuos frente a apalancamiento:</strong> permite examinar casos con combinaciones de predictores poco habituales y residuos relevantes. La evaluación se complementa con Cook en el numeral 6.7.</li>
+</ul>
+</section>
+<section id="linealidad-y-homoscedasticidad-residuos-frente-a-ajustados" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="linealidad-y-homoscedasticidad-residuos-frente-a-ajustados"><span class="header-section-number">6.2</span> Linealidad y homoscedasticidad: residuos frente a ajustados</h2>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>diagnostico <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">ajustados =</span> <span class="fu">fitted</span>(modelo),</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">residuos =</span> <span class="fu">residuals</span>(modelo)</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(diagnostico, <span class="fu">aes</span>(<span class="at">x =</span> ajustados, <span class="at">y =</span> residuos)) <span class="sc">+</span></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">color =</span> <span class="st">"#2364AA"</span>, <span class="at">alpha =</span> <span class="fl">0.75</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"loess"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>, <span class="at">color =</span> <span class="st">"#D1495B"</span>) <span class="sc">+</span></span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Residuos frente a valores ajustados"</span>,</span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Valores ajustados"</span>, <span class="at">y =</span> <span class="st">"Residuos"</span>) <span class="sc">+</span></span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-residuos-ajustados" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-residuos-ajustados-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-residuos-ajustados-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-residuos-ajustados-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;2: Residuos frente a los valores estimados de satisfacción.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Interpretación.</strong> Los residuos presentan valores entre aproximadamente -12.98 y 13.10 puntos. Se distribuyen alrededor de cero; la tendencia suavizada muestra una curvatura leve en lugar de una desviación sistemática pronunciada. La dispersión no presenta un embudo evidente. Los resultados gráficos respaldan razonablemente el ajuste lineal en esta simulación, aunque no prueban por sí solos sus supuestos.</p>
+</section>
+<section id="normalidad-gráfico-q-q-e-histograma" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="normalidad-gráfico-q-q-e-histograma"><span class="header-section-number">6.3</span> Normalidad: gráfico Q-Q e histograma</h2>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">tibble</span>(<span class="at">residuos =</span> <span class="fu">residuals</span>(modelo)), <span class="fu">aes</span>(<span class="at">sample =</span> residuos)) <span class="sc">+</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_qq</span>() <span class="sc">+</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_qq_line</span>(<span class="at">color =</span> <span class="st">"#D1495B"</span>) <span class="sc">+</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Gráfico Q-Q de los residuos"</span>,</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Cuantiles teóricos"</span>, <span class="at">y =</span> <span class="st">"Cuantiles muestrales"</span>) <span class="sc">+</span></span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-qq" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-qq-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-qq-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-qq-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;3: Comparación de cuantiles observados y teóricos normales.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Interpretación.</strong> Los cuantiles observados se aproximan a la recta de referencia y no muestran desviaciones extremas en las colas. Esto es compatible con una distribución residual aproximadamente normal.</p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">tibble</span>(<span class="at">residuos =</span> <span class="fu">residuals</span>(modelo)), <span class="fu">aes</span>(<span class="at">x =</span> residuos)) <span class="sc">+</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="fu">aes</span>(<span class="at">y =</span> <span class="fu">after_stat</span>(density)), <span class="at">bins =</span> <span class="dv">20</span>,</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>                 <span class="at">fill =</span> <span class="st">"#6C9BCF"</span>, <span class="at">color =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_function</span>(<span class="at">fun =</span> dnorm,</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>                <span class="at">args =</span> <span class="fu">list</span>(<span class="at">mean =</span> <span class="fu">mean</span>(<span class="fu">residuals</span>(modelo)),</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>                            <span class="at">sd =</span> <span class="fu">sd</span>(<span class="fu">residuals</span>(modelo))),</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>                <span class="at">color =</span> <span class="st">"#D1495B"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Distribución de los residuos"</span>,</span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Residuos"</span>, <span class="at">y =</span> <span class="st">"Densidad"</span>) <span class="sc">+</span></span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-histograma" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-histograma-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-histograma-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-histograma-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4: Histograma de residuos con curva normal de referencia.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Interpretación.</strong> Los residuos se concentran cerca de cero y presentan dispersión a ambos lados, con ligera asimetría negativa. La forma aproximada es compatible con normalidad, considerando las irregularidades esperables en un histograma de 80 observaciones.</p>
+<section id="prueba-de-shapiro-wilk" class="level3" data-number="6.3.1">
+<h3 data-number="6.3.1" class="anchored" data-anchor-id="prueba-de-shapiro-wilk"><span class="header-section-number">6.3.1</span> Prueba de Shapiro-Wilk</h3>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>sw <span class="ot">&lt;-</span> <span class="fu">shapiro.test</span>(<span class="fu">residuals</span>(modelo))</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>sw</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Shapiro-Wilk normality test
+
+data:  residuals(modelo)
+W = 0.98995, p-value = 0.7923</code></pre>
+</div>
+</div>
+<p><strong>Hipótesis:</strong> <span class="math inline">H_0</span>: los residuos son compatibles con una distribución normal; <span class="math inline">H_1</span>: no son compatibles con una distribución normal.</p>
+<p><strong>Interpretación.</strong> Se obtiene <span class="math inline">W=0.98995</span> y <span class="math inline">p=0.7923</span>. Como el valor p es superior a 0.05, no se rechaza la hipótesis nula. La prueba y los gráficos no aportan evidencia importante contra la normalidad residual.</p>
+</section>
+</section>
+<section id="homoscedasticidad-prueba-de-breusch-pagan" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="homoscedasticidad-prueba-de-breusch-pagan"><span class="header-section-number">6.4</span> Homoscedasticidad: prueba de Breusch-Pagan</h2>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>bp <span class="ot">&lt;-</span> lmtest<span class="sc">::</span><span class="fu">bptest</span>(modelo)</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>bp</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    studentized Breusch-Pagan test
+
+data:  modelo
+BP = 1.7268, df = 4, p-value = 0.7858</code></pre>
+</div>
+</div>
+<p><strong>Hipótesis:</strong> <span class="math inline">H_0</span>: varianza constante; <span class="math inline">H_1</span>: varianza no constante.</p>
+<p><strong>Interpretación.</strong> Se obtiene <span class="math inline">BP=1.7268</span>, con cuatro grados de libertad y <span class="math inline">p=0.7858</span>. Como <span class="math inline">p&gt;0.05</span>, no se rechaza <span class="math inline">H_0</span>. No se encuentra evidencia estadística de heteroscedasticidad al nivel de significancia establecido.</p>
+<section id="errores-estándar-robustos-tipo-hc3" class="level3" data-number="6.4.1">
+<h3 data-number="6.4.1" class="anchored" data-anchor-id="errores-estándar-robustos-tipo-hc3"><span class="header-section-number">6.4.1</span> Errores estándar robustos tipo HC3</h3>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>lmtest<span class="sc">::</span><span class="fu">coeftest</span>(modelo, <span class="at">vcov. =</span> sandwich<span class="sc">::</span><span class="fu">vcovHC</span>(modelo, <span class="at">type =</span> <span class="st">"HC3"</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+t test of coefficients:
+
+                Estimate Std. Error  t value  Pr(&gt;|t|)    
+(Intercept)    93.759057   2.944689  31.8400 &lt; 2.2e-16 ***
+espera         -0.523918   0.036695 -14.2778 &lt; 2.2e-16 ***
+funcionarios    1.397938   0.216010   6.4716 8.922e-09 ***
+capacitacion    0.514230   0.126560   4.0631  0.000118 ***
+digitalizacion  0.054026   0.024646   2.1920  0.031479 *  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+</div>
+<p><strong>Interpretación.</strong> El cálculo robusto sirve como comprobación adicional de la inferencia. Los coeficientes estimados no cambian, pero sí sus errores estándar y valores p.&nbsp;En este ejercicio, los cuatro predictores continúan siendo significativos al 5%, incluida la digitalización (valor p robusto aproximado de 0.0315). La conclusión sobre las asociaciones se mantiene con este método.</p>
+</section>
+</section>
+<section id="independencia-prueba-de-durbin-watson" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="independencia-prueba-de-durbin-watson"><span class="header-section-number">6.5</span> Independencia: prueba de Durbin-Watson</h2>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>dw <span class="ot">&lt;-</span> lmtest<span class="sc">::</span><span class="fu">dwtest</span>(modelo, <span class="at">alternative =</span> <span class="st">"greater"</span>)</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>dw</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Durbin-Watson test
+
+data:  modelo
+DW = 1.9744, p-value = 0.4649
+alternative hypothesis: true autocorrelation is greater than 0</code></pre>
+</div>
+</div>
+<p><strong>Interpretación.</strong> El resultado es <span class="math inline">DW=1.9744</span> y <span class="math inline">p=0.4649</span> para la alternativa de autocorrelación positiva. En términos del contraste calculado no se rechaza la ausencia de autocorrelación positiva al 5%. Sin embargo, las filas de la base simulada no tienen fechas ni un orden temporal documentado; por ello, esta prueba se incluye como ejercicio pedagógico y no permite afirmar que exista independencia temporal en una alcaldía real. La simulación genera errores independientes por construcción.</p>
+</section>
+<section id="multicolinealidad-factor-vif" class="level2" data-number="6.6">
+<h2 data-number="6.6" class="anchored" data-anchor-id="multicolinealidad-factor-vif"><span class="header-section-number">6.6</span> Multicolinealidad: factor VIF</h2>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>car<span class="sc">::</span><span class="fu">vif</span>(modelo)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>        espera   funcionarios   capacitacion digitalizacion 
+      1.011389       1.027107       1.023774       1.014959 </code></pre>
+</div>
+</div>
+<p><strong>Interpretación.</strong> Los VIF son aproximadamente 1.011 para espera, 1.027 para funcionarios, 1.024 para capacitación y 1.015 para digitalización. Todos se encuentran cerca de uno y lejos de los umbrales orientativos de 5 y 10. No se observa evidencia de multicolinealidad preocupante.</p>
+<section id="matriz-de-correlaciones-entre-predictores" class="level3" data-number="6.6.1">
+<h3 data-number="6.6.1" class="anchored" data-anchor-id="matriz-de-correlaciones-entre-predictores"><span class="header-section-number">6.6.1</span> Matriz de correlaciones entre predictores</h3>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>Ejercicio <span class="sc">%&gt;%</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(espera, funcionarios, capacitacion, digitalizacion) <span class="sc">%&gt;%</span></span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cor</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>               espera funcionarios capacitacion digitalizacion
+espera          1.000        0.007       -0.018          0.105
+funcionarios    0.007        1.000       -0.151          0.062
+capacitacion   -0.018       -0.151        1.000         -0.017
+digitalizacion  0.105        0.062       -0.017          1.000</code></pre>
+</div>
+</div>
+<p><strong>Interpretación.</strong> Las correlaciones entre predictores son débiles; la mayor en valor absoluto es de aproximadamente 0.151, entre funcionarios y capacitación, con signo negativo. La matriz es consistente con los VIF reducidos y no sugiere redundancia lineal severa.</p>
+</section>
+</section>
+<section id="observaciones-influyentes-distancia-de-cook" class="level2" data-number="6.7">
+<h2 data-number="6.7" class="anchored" data-anchor-id="observaciones-influyentes-distancia-de-cook"><span class="header-section-number">6.7</span> Observaciones influyentes: distancia de Cook</h2>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>cook <span class="ot">&lt;-</span> <span class="fu">cooks.distance</span>(modelo)</span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>influencia <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">observacion =</span> <span class="fu">seq_along</span>(cook),</span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">cooks_distance =</span> cook</span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(influencia, <span class="fu">aes</span>(<span class="at">x =</span> observacion, <span class="at">y =</span> cooks_distance)) <span class="sc">+</span></span>
+<span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"#6C9BCF"</span>) <span class="sc">+</span></span>
+<span id="cb38-9"><a href="#cb38-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">4</span> <span class="sc">/</span> <span class="fu">nrow</span>(Ejercicio), <span class="at">linetype =</span> <span class="st">"dashed"</span>,</span>
+<span id="cb38-10"><a href="#cb38-10" aria-hidden="true" tabindex="-1"></a>             <span class="at">color =</span> <span class="st">"#D1495B"</span>) <span class="sc">+</span></span>
+<span id="cb38-11"><a href="#cb38-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Distancia de Cook por observación"</span>,</span>
+<span id="cb38-12"><a href="#cb38-12" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"La línea discontinua representa la referencia exploratoria 4/n"</span>,</span>
+<span id="cb38-13"><a href="#cb38-13" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Observación"</span>, <span class="at">y =</span> <span class="st">"Distancia de Cook"</span>) <span class="sc">+</span></span>
+<span id="cb38-14"><a href="#cb38-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-cook" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cook-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-cook-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cook-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;5: Distancia de Cook por jornada y referencia exploratoria de 4/n.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Interpretación.</strong> La referencia exploratoria es <span class="math inline">4/80=0.05</span>. Las observaciones 19, 31 y 28 superan el umbral y deben examinarse. Sus distancias aproximadas son 0.06761, 0.06491 y 0.06124, respectivamente. Esto no constituye por sí solo una razón para eliminarlas.</p>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>influencia <span class="sc">%&gt;%</span></span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(cooks_distance)) <span class="sc">%&gt;%</span></span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">10</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 10 × 2
+   observacion cooks_distance
+         &lt;int&gt;          &lt;dbl&gt;
+ 1          19         0.0676
+ 2          31         0.0649
+ 3          28         0.0612
+ 4          37         0.0494
+ 5          32         0.0484
+ 6          14         0.0396
+ 7          73         0.0392
+ 8           2         0.0376
+ 9          55         0.0368
+10          38         0.0364</code></pre>
+</div>
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>influencia <span class="sc">%&gt;%</span></span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(cooks_distance <span class="sc">&gt;</span> <span class="dv">4</span> <span class="sc">/</span> <span class="fu">nrow</span>(Ejercicio)) <span class="sc">%&gt;%</span></span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(cooks_distance))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 2
+  observacion cooks_distance
+        &lt;int&gt;          &lt;dbl&gt;
+1          19         0.0676
+2          31         0.0649
+3          28         0.0612</code></pre>
+</div>
+</div>
+<p><strong>Interpretación.</strong> Tres de las 80 jornadas (3.75%) exceden la referencia. La observación 19 presenta la mayor influencia relativa. Dado que se trata de datos simulados y no existe evidencia de errores de digitación, se conservan las observaciones en el modelo principal.</p>
+</section>
+<section id="tabla-resumen-de-pruebas" class="level2" data-number="6.8">
+<h2 data-number="6.8" class="anchored" data-anchor-id="tabla-resumen-de-pruebas"><span class="header-section-number">6.8</span> Tabla resumen de pruebas</h2>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>resultados_pruebas <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">Prueba =</span> <span class="fu">c</span>(<span class="st">"Breusch-Pagan"</span>, <span class="st">"Shapiro-Wilk"</span>, <span class="st">"Durbin-Watson"</span>),</span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">Estadistico =</span> <span class="fu">c</span>(<span class="fu">unname</span>(bp<span class="sc">$</span>statistic), <span class="fu">unname</span>(sw<span class="sc">$</span>statistic),</span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>                   <span class="fu">unname</span>(dw<span class="sc">$</span>statistic)),</span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">Valor_p =</span> <span class="fu">c</span>(bp<span class="sc">$</span>p.value, sw<span class="sc">$</span>p.value, dw<span class="sc">$</span>p.value),</span>
+<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">Hipotesis_nula =</span> <span class="fu">c</span>(<span class="st">"Varianza constante"</span>,</span>
+<span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"Residuos compatibles con normalidad"</span>,</span>
+<span id="cb43-8"><a href="#cb43-8" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"Sin autocorrelación positiva"</span>),</span>
+<span id="cb43-9"><a href="#cb43-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">Decision_05 =</span> <span class="fu">if_else</span>(Valor_p <span class="sc">&lt;</span> <span class="fl">0.05</span>,</span>
+<span id="cb43-10"><a href="#cb43-10" aria-hidden="true" tabindex="-1"></a>                        <span class="st">"Rechazar H0"</span>, <span class="st">"No rechazar H0"</span>),</span>
+<span id="cb43-11"><a href="#cb43-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">Alcance =</span> <span class="fu">c</span>(<span class="st">"Diagnóstico del modelo"</span>, <span class="st">"Diagnóstico del modelo"</span>,</span>
+<span id="cb43-12"><a href="#cb43-12" aria-hidden="true" tabindex="-1"></a>              <span class="st">"Solo ilustrativo: orden no documentado"</span>)</span>
+<span id="cb43-13"><a href="#cb43-13" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb43-14"><a href="#cb43-14" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(resultados_pruebas, <span class="at">digits =</span> <span class="dv">4</span>,</span>
+<span id="cb43-15"><a href="#cb43-15" aria-hidden="true" tabindex="-1"></a>             <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Prueba"</span>, <span class="st">"Estadístico"</span>, <span class="st">"Valor p"</span>, <span class="st">"Hipótesis nula"</span>,</span>
+<span id="cb43-16"><a href="#cb43-16" aria-hidden="true" tabindex="-1"></a>                           <span class="st">"Decisión al 5%"</span>, <span class="st">"Alcance"</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 9%">
+<col style="width: 6%">
+<col style="width: 29%">
+<col style="width: 12%">
+<col style="width: 31%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Prueba</th>
+<th style="text-align: right;">Estadístico</th>
+<th style="text-align: right;">Valor p</th>
+<th style="text-align: left;">Hipótesis nula</th>
+<th style="text-align: left;">Decisión al 5%</th>
+<th style="text-align: left;">Alcance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Breusch-Pagan</td>
+<td style="text-align: right;">1.7268</td>
+<td style="text-align: right;">0.7858</td>
+<td style="text-align: left;">Varianza constante</td>
+<td style="text-align: left;">No rechazar H0</td>
+<td style="text-align: left;">Diagnóstico del modelo</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Shapiro-Wilk</td>
+<td style="text-align: right;">0.9900</td>
+<td style="text-align: right;">0.7923</td>
+<td style="text-align: left;">Residuos compatibles con normalidad</td>
+<td style="text-align: left;">No rechazar H0</td>
+<td style="text-align: left;">Diagnóstico del modelo</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Durbin-Watson</td>
+<td style="text-align: right;">1.9744</td>
+<td style="text-align: right;">0.4649</td>
+<td style="text-align: left;">Sin autocorrelación positiva</td>
+<td style="text-align: left;">No rechazar H0</td>
+<td style="text-align: left;">Solo ilustrativo: orden no documentado</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><strong>Interpretación general.</strong> No se rechazan las hipótesis nulas de Breusch-Pagan ni Shapiro-Wilk. Los VIF no indican multicolinealidad severa y los gráficos no muestran problemas pronunciados. La prueba Durbin-Watson se reporta con su limitación metodológica. Los tres casos potencialmente influyentes se conservan para no alterar injustificadamente la base. El modelo resulta útil para ilustrar el procedimiento, aunque la escala de satisfacción y la naturaleza simulada de los datos limitan su aplicación real.</p>
+</section>
+</section>
+<section id="preguntas-para-la-reflexión" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Preguntas para la reflexión</h1>
+<section id="por-qué-el-coeficiente-de-espera-podría-ser-negativo" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="por-qué-el-coeficiente-de-espera-podría-ser-negativo"><span class="header-section-number">7.1</span> ¿Por qué el coeficiente de espera podría ser negativo?</h2>
+<p>Porque tiempos de espera mayores pueden estar asociados con percepciones desfavorables sobre la oportunidad y eficiencia de la atención. En el modelo estimado, cada minuto adicional se relaciona con una reducción esperada de aproximadamente 0.524 puntos de satisfacción, manteniendo constantes los otros predictores. Esta asociación no demuestra causalidad.</p>
+</section>
+<section id="qué-significa-comparar-el-efecto-de-una-variable-manteniendo-constantes-las-demás" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="qué-significa-comparar-el-efecto-de-una-variable-manteniendo-constantes-las-demás"><span class="header-section-number">7.2</span> ¿Qué significa comparar el efecto de una variable manteniendo constantes las demás?</h2>
+<p>Significa comparar el puntaje esperado de dos jornadas con iguales valores en los demás predictores, pero con una unidad de diferencia en el predictor analizado. Por ejemplo, al comparar la disponibilidad de funcionarios se mantienen constantes el tiempo de espera, las horas de capacitación y el porcentaje de digitalización. Es una comparación condicional dentro del modelo.</p>
+</section>
+<section id="qué-consecuencias-tendría-utilizar-el-modelo-si-existe-heteroscedasticidad" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="qué-consecuencias-tendría-utilizar-el-modelo-si-existe-heteroscedasticidad"><span class="header-section-number">7.3</span> ¿Qué consecuencias tendría utilizar el modelo si existe heteroscedasticidad?</h2>
+<p>La heteroscedasticidad puede invalidar los errores estándar convencionales, modificar la inferencia de las pruebas t y F y afectar la cobertura de los intervalos de confianza y predicción. Las decisiones administrativas podrían fundamentarse en estimaciones con incertidumbre mal cuantificada. Se podrían considerar errores estándar robustos HC3, revisar la especificación y evaluar un modelado adecuado de la varianza.</p>
+</section>
+<section id="por-qué-no-es-correcto-afirmar-que-la-capacitación-causa-mayor-satisfacción-únicamente-porque-su-coeficiente-resulte-significativo" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="por-qué-no-es-correcto-afirmar-que-la-capacitación-causa-mayor-satisfacción-únicamente-porque-su-coeficiente-resulte-significativo"><span class="header-section-number">7.4</span> ¿Por qué no es correcto afirmar que la capacitación causa mayor satisfacción únicamente porque su coeficiente resulte significativo?</h2>
+<p>Porque la significancia estadística indica evidencia de asociación condicional bajo el modelo, no una relación causal. En datos reales pueden existir factores omitidos, sesgos de selección o relaciones simultáneas. Además, este ejercicio utiliza una base simulada, cuyas asociaciones se incorporaron deliberadamente al mecanismo de generación. Una evaluación causal requeriría un diseño y supuestos adicionales que permitan identificar el efecto de la capacitación.</p>
+</section>
+<section id="qué-información-adicional-necesitaría-la-alcaldía-para-fortalecer-el-análisis" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="qué-información-adicional-necesitaría-la-alcaldía-para-fortalecer-el-análisis"><span class="header-section-number">7.5</span> ¿Qué información adicional necesitaría la alcaldía para fortalecer el análisis?</h2>
+<p>Registros reales de satisfacción con una escala validada, fechas y horarios, tipo y complejidad de los trámites, demanda por jornada, tiempos efectivos de atención, disponibilidad del personal, fallas tecnológicas y características pertinentes de los usuarios, con protección de sus datos personales. También sería conveniente documentar la estrategia de recolección y validar el desempeño del modelo con nuevas observaciones.</p>
+</section>
+</section>
+<section id="conclusiones" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> Conclusiones</h1>
+<p>El ejercicio de regresión lineal múltiple permitió analizar la relación entre la satisfacción ciudadana y cuatro características de las jornadas de atención de una alcaldía. Con las 80 observaciones simuladas, el modelo explicó el 75.12% de la variabilidad de la satisfacción y presentó significancia estadística global. El tiempo de espera mostró una asociación negativa, mientras que la disponibilidad de funcionarios, la capacitación y la digitalización registraron asociaciones positivas. Los cuatro predictores fueron estadísticamente significativos al nivel del 5%.</p>
+<p>Los diagnósticos no aportaron evidencia importante contra la normalidad residual ni la homoscedasticidad, y los factores de inflación de la varianza no indicaron multicolinealidad severa. La distancia de Cook permitió señalar tres jornadas que merecen revisión, sin justificar su eliminación automática. La independencia temporal no pudo evaluarse sustantivamente porque las observaciones no tienen fechas documentadas.</p>
+<p>Desde la gestión pública, el modelo ilustra cómo la información cuantitativa puede orientar la identificación de áreas de mejora. Sin embargo, los datos son simulados y algunos puntajes exceden la escala de satisfacción establecida. Por tanto, los resultados no prueban relaciones causales ni justifican decisiones operativas sin una base real, validación adicional y revisión del indicador utilizado.</p>
+<p><em>Nota de reproducibilidad: se emplea la base simulada del docente, con semilla 91. El documento contiene el código ejecutable y las interpretaciones correspondientes. No se utilizan datos personales ni registros institucionales reales.</em></p>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="index_files/libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
