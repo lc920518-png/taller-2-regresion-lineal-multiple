@@ -1,60 +1,42 @@
 ---
-title: "REGRESIÓN LINEAL SIMPLE"
-subtitle: "TALLER 1"
-author: 
-  - name: Luis Campos<br>Juanita Cantor<br>Isabelina Herrera<br>Yuly Ortiz
-    affiliation: "Escuela Superior de Administravion Pública - ESAP"
-    affiliation-url: "https://www.esap.edu.co/"
-date: today
+title: "Regresión lineal múltiple"
+subtitle: "Taller 2 | Fundamentos teóricos y ejercicio aplicado a la gestión pública"
+author:
+  - name: "Luis Carlos Campos<br>Juanita Maria Cantor<br>Isabelina Herrera<br>Yuly Esperanza Ortiz"
+    affiliation: "Escuela Superior de Administración Pública (ESAP)"
 lang: es
-title-block-banner: "#98b6ed"
-
 format:
   html:
-    page-layout: full
-    fontsize: 14pt
+    theme: flatly
     toc: true
-    toc-depth: 3
+    toc-title: "Contenido"
     toc-location: right
+    toc-depth: 3
     number-sections: true
     code-fold: true
-    code-summary: "Ver código"
-    theme: dark
-    highlight-style: monokai
-    html-math-method: katex
-    smooth-scroll: true
-    link-external-newwindow: true
-    code-overflow: scroll
-    favicon: favicon.ico
-    css: estilos.css
-    
-editor: visual
-
-knitr:
-  opts_chunk:
-    message: false
-    warning: false
-    fig.align: center
-    fig.width: 6
-    fig.height: 6
-    out.width: "70%"
+    code-summary: "Ver código de R"
+    code-copy: true
+    embed-resources: true
+    fig-width: 8
+    fig-height: 5
+    fig-align: center
+    html-math-method: mathjax
+    include-before-body:
+      text: |
+        <div style="max-width: 1100px; margin: 15px auto 0 auto; text-align: right; padding-right: 25px;">
+          <img src="Logo_Esap.png" alt="Logo ESAP" style="width: 145px; height: auto;">
+        </div>
+execute:
+  echo: true
+  warning: false
+  message: false
+---
 ---
 
-```{=html}
-<div style="position:absolute; top:10px; right:10px;">
-<img src="Logo_Esap.png" width="170">
-</div>
-```
-
-```{=html}
-<style>
-body{
-  background-color:#FFFFFF;
-  font-size:130%;
-  text-align:justify;
-}
-</style>
-```
+**Asignatura:** Big Data e Inteligencia Artificial\
+**Docente:** Dagoberto Salgado Horta\
+**Programa:** Administración Pública Territorial\
+**Actividad:** Taller 2 – Regresión lineal múltiple
 
 # Cargar paquetes
 
@@ -148,7 +130,7 @@ Esta expresión requiere que $X^{\mathsf T}X$ sea invertible. La presencia de mu
 ## ¿Cómo se evalúa el modelo?
 
 | Indicador | Interpretación |
-|----|----|
+|------------------------------------|------------------------------------|
 | $R^2$ | Proporción de variabilidad de la respuesta explicada por el modelo en la muestra. |
 | $R^2$ ajustado | Medida que considera el número de predictores y el tamaño muestral. |
 | Prueba F global | Contrasta si todas las pendientes son simultáneamente cero. |
@@ -169,7 +151,7 @@ La media condicional de la respuesta debe estar adecuadamente representada por l
 
 Las observaciones no deben presentar una dependencia residual relevante. Si existe un orden temporal justificable, puede estudiarse la autocorrelación de primer orden con Durbin-Watson, además de examinar el diseño de recolección.
 
-::: callout-warning
+::: callout-note
 Durbin-Watson no certifica independencia y su interpretación requiere un orden secuencial con significado. El número de fila de una base simulada no constituye, por sí solo, una fecha ni una secuencia temporal real.
 :::
 
@@ -204,7 +186,7 @@ Los residuos estudentizados permiten identificar respuestas inusuales; el apalan
 ## Resumen de los diagnósticos
 
 | Aspecto | Herramienta | Señal de alerta |
-|----|----|----|
+|------------------------|------------------------|------------------------|
 | Linealidad | Residuos frente a ajustados | Curvatura sistemática |
 | Independencia | Diseño y Durbin-Watson, si procede | Dependencia secuencial |
 | Homoscedasticidad | Residuos y Breusch-Pagan | Embudo o evidencia de varianza no constante |
@@ -221,7 +203,7 @@ Una alcaldía desea analizar los factores relacionados con la satisfacción de l
 ## Identificación de las variables
 
 | Símbolo | Variable en R | Descripción | Unidad de medida | Tipo |
-|----|----|----|----|----|
+|---------------|---------------|---------------|---------------|---------------|
 | $Y$ | `satisfaccion` | Puntaje promedio de satisfacción ciudadana | Puntos (escala teórica 0–100) | Dependiente |
 | $X_1$ | `espera` | Tiempo promedio de espera | Minutos | Independiente |
 | $X_2$ | `funcionarios` | Funcionarios disponibles | Personas | Independiente |
@@ -291,7 +273,7 @@ Ejercicio %>%
   )
 ```
 
-::: callout-warning
+::: callout-note
 ## Limitación de la simulación
 
 El código suministrado por el docente genera 31 observaciones con satisfacción superior a 100 (38.75% de las jornadas). Aunque la escala declarada es de 0 a 100, el mecanismo lineal de simulación no restringe sus resultados a ese intervalo. Se conserva la base original para garantizar la reproducibilidad del taller. En una aplicación real sería necesario revisar la construcción del indicador y valorar un modelo adecuado a una respuesta acotada.
@@ -337,7 +319,7 @@ broom::tidy(modelo, conf.int = TRUE)
 ```
 
 | Coeficiente | Estimación | Interpretación contextual |
-|----|---:|----|
+|----------------------|----------------------------:|----------------------|
 | Intercepto | 93.75906 | Satisfacción esperada con todos los predictores en cero. Es una referencia matemática, pues ese escenario está fuera del rango observado. |
 | Espera | -0.52392 | Cada minuto adicional de espera se asocia con una disminución esperada de 0.524 puntos de satisfacción. |
 | Funcionarios | 1.39794 | Cada funcionario adicional se asocia con un aumento esperado de 1.398 puntos. |
@@ -623,5 +605,15 @@ El ejercicio de regresión lineal múltiple permitió analizar la relación entr
 Los diagnósticos no aportaron evidencia importante contra la normalidad residual ni la homoscedasticidad, y los factores de inflación de la varianza no indicaron multicolinealidad severa. La distancia de Cook permitió señalar tres jornadas que merecen revisión, sin justificar su eliminación automática. La independencia temporal no pudo evaluarse sustantivamente porque las observaciones no tienen fechas documentadas.
 
 Desde la gestión pública, el modelo ilustra cómo la información cuantitativa puede orientar la identificación de áreas de mejora. Sin embargo, los datos son simulados y algunos puntajes exceden la escala de satisfacción establecida. Por tanto, los resultados no prueban relaciones causales ni justifican decisiones operativas sin una base real, validación adicional y revisión del indicador utilizado.
+
+# Bibliografía
+
+- Field, A. (2013). *Discovering statistics using IBM SPSS statistics* (4.ª ed.). SAGE.
+- James, G., Witten, D., Hastie, T., Tibshirani, R., & Taylor, J. (2023). *An introduction to statistical learning: With applications in Python*. Springer. <https://www.statlearning.com/>
+- Montgomery, D. C., Peck, E. A., & Vining, G. G. (2021). *Introduction to linear regression analysis* (6.ª ed.). Wiley.
+- Salgado Horta, D. (2026, 18 de noviembre). *Regresión lineal múltiple: Fundamentos teóricos, estimación, validación de supuestos y actividades prácticas* \[Material de clase\]. Escuela Superior de Administración Pública.
+- Wooldridge, J. M. (2020). *Introductory econometrics: A modern approach* (7.ª ed.). Cengage.
+
+------------------------------------------------------------------------
 
 *Nota de reproducibilidad: se emplea la base simulada del docente, con semilla 91. El documento contiene el código ejecutable y las interpretaciones correspondientes. No se utilizan datos personales ni registros institucionales reales.*
