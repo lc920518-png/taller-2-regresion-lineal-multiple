@@ -79,7 +79,7 @@ La regresión lineal múltiple permite estudiar la relación entre una variable 
 
 En este taller se desarrolla el ejercicio propuesto por Salgado Horta (2026), correspondiente a la satisfacción ciudadana con los servicios de una alcaldía. A partir de 80 jornadas simuladas de atención se estima un modelo, se interpretan sus coeficientes y se evalúan los principales supuestos estadísticos. Los datos son pedagógicos y no corresponden a registros reales de una entidad pública.
 
-::: {.callout-note}
+::: callout-note
 ## Resultados de aprendizaje
 
 - Explicar la estructura y el propósito de la regresión lineal múltiple.
@@ -148,7 +148,7 @@ Esta expresión requiere que $X^{\mathsf T}X$ sea invertible. La presencia de mu
 ## ¿Cómo se evalúa el modelo?
 
 | Indicador | Interpretación |
-|---|---|
+|----|----|
 | $R^2$ | Proporción de variabilidad de la respuesta explicada por el modelo en la muestra. |
 | $R^2$ ajustado | Medida que considera el número de predictores y el tamaño muestral. |
 | Prueba F global | Contrasta si todas las pendientes son simultáneamente cero. |
@@ -169,7 +169,7 @@ La media condicional de la respuesta debe estar adecuadamente representada por l
 
 Las observaciones no deben presentar una dependencia residual relevante. Si existe un orden temporal justificable, puede estudiarse la autocorrelación de primer orden con Durbin-Watson, además de examinar el diseño de recolección.
 
-::: {.callout-warning}
+::: callout-warning
 Durbin-Watson no certifica independencia y su interpretación requiere un orden secuencial con significado. El número de fila de una base simulada no constituye, por sí solo, una fecha ni una secuencia temporal real.
 :::
 
@@ -204,7 +204,7 @@ Los residuos estudentizados permiten identificar respuestas inusuales; el apalan
 ## Resumen de los diagnósticos
 
 | Aspecto | Herramienta | Señal de alerta |
-|---|---|---|
+|----|----|----|
 | Linealidad | Residuos frente a ajustados | Curvatura sistemática |
 | Independencia | Diseño y Durbin-Watson, si procede | Dependencia secuencial |
 | Homoscedasticidad | Residuos y Breusch-Pagan | Embudo o evidencia de varianza no constante |
@@ -221,7 +221,7 @@ Una alcaldía desea analizar los factores relacionados con la satisfacción de l
 ## Identificación de las variables
 
 | Símbolo | Variable en R | Descripción | Unidad de medida | Tipo |
-|---|---|---|---|---|
+|----|----|----|----|----|
 | $Y$ | `satisfaccion` | Puntaje promedio de satisfacción ciudadana | Puntos (escala teórica 0–100) | Dependiente |
 | $X_1$ | `espera` | Tiempo promedio de espera | Minutos | Independiente |
 | $X_2$ | `funcionarios` | Funcionarios disponibles | Personas | Independiente |
@@ -291,7 +291,7 @@ Ejercicio %>%
   )
 ```
 
-::: {.callout-warning}
+::: callout-warning
 ## Limitación de la simulación
 
 El código suministrado por el docente genera 31 observaciones con satisfacción superior a 100 (38.75% de las jornadas). Aunque la escala declarada es de 0 a 100, el mecanismo lineal de simulación no restringe sus resultados a ese intervalo. Se conserva la base original para garantizar la reproducibilidad del taller. En una aplicación real sería necesario revisar la construcción del indicador y valorar un modelo adecuado a una respuesta acotada.
@@ -337,7 +337,7 @@ broom::tidy(modelo, conf.int = TRUE)
 ```
 
 | Coeficiente | Estimación | Interpretación contextual |
-|---|---:|---|
+|----|---:|----|
 | Intercepto | 93.75906 | Satisfacción esperada con todos los predictores en cero. Es una referencia matemática, pues ese escenario está fuera del rango observado. |
 | Espera | -0.52392 | Cada minuto adicional de espera se asocia con una disminución esperada de 0.524 puntos de satisfacción. |
 | Funcionarios | 1.39794 | Cada funcionario adicional se asocia con un aumento esperado de 1.398 puntos. |
@@ -370,12 +370,12 @@ broom::tidy(modelo, conf.int = TRUE) %>%
 confint(modelo, level = 0.95)
 ```
 
-| Predictor | Valor p aproximado | IC del 95% | Decisión al 5% |
-|---|---:|---|---|
-| Espera | < 0.001 | [-0.604; -0.444] | Rechazar $H_0$ |
-| Funcionarios | < 0.001 | [0.980; 1.816] | Rechazar $H_0$ |
-| Capacitación | 0.000199 | [0.252; 0.776] | Rechazar $H_0$ |
-| Digitalización | 0.025155 | [0.007; 0.101] | Rechazar $H_0$ |
+| Predictor      | Valor p aproximado | IC del 95%         | Decisión al 5% |
+|----------------|-------------------:|--------------------|----------------|
+| Espera         |           \< 0.001 | \[-0.604; -0.444\] | Rechazar $H_0$ |
+| Funcionarios   |           \< 0.001 | \[0.980; 1.816\]   | Rechazar $H_0$ |
+| Capacitación   |           0.000199 | \[0.252; 0.776\]   | Rechazar $H_0$ |
+| Digitalización |           0.025155 | \[0.007; 0.101\]   | Rechazar $H_0$ |
 
 **Interpretación.** Los cuatro intervalos de confianza excluyen cero y los cuatro predictores resultan estadísticamente significativos al 5%. La espera presenta una asociación inversa; los demás, una asociación directa. La digitalización presenta evidencia más cercana al umbral de significancia que los otros predictores.
 
@@ -623,6 +623,5 @@ El ejercicio de regresión lineal múltiple permitió analizar la relación entr
 Los diagnósticos no aportaron evidencia importante contra la normalidad residual ni la homoscedasticidad, y los factores de inflación de la varianza no indicaron multicolinealidad severa. La distancia de Cook permitió señalar tres jornadas que merecen revisión, sin justificar su eliminación automática. La independencia temporal no pudo evaluarse sustantivamente porque las observaciones no tienen fechas documentadas.
 
 Desde la gestión pública, el modelo ilustra cómo la información cuantitativa puede orientar la identificación de áreas de mejora. Sin embargo, los datos son simulados y algunos puntajes exceden la escala de satisfacción establecida. Por tanto, los resultados no prueban relaciones causales ni justifican decisiones operativas sin una base real, validación adicional y revisión del indicador utilizado.
-
 
 *Nota de reproducibilidad: se emplea la base simulada del docente, con semilla 91. El documento contiene el código ejecutable y las interpretaciones correspondientes. No se utilizan datos personales ni registros institucionales reales.*
